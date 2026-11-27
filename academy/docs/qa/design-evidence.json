@@ -1,0 +1,71 @@
+{
+  "contract": "../design-contract.md: a Pune badminton academy website; clear programme/centre selection and an honest trial enquiry; cream/forest/court-yellow editorial design, real owner-confirmed coach photos and locally hosted media.",
+  "targetViewports": [
+    "390x844",
+    "768x1024",
+    "1440x900"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Scoped UI checks: axe found zero violations on 18 public routes; keyboard menu Escape/focus restoration, native photo/video dialogs, labels and invalid-input focus passed. Manual rendered review confirms readable controls and coach identities. This is not a full accessibility certification; spoken-reel captions remain a documented launch item."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "No document overflow at 320,390,640,768,1440 widths on home/trial/gallery. Desktop and mobile capture checks found no broken images on home/coaches/gallery/fees/trial. Final coach photos were checked against the exact user-supplied source image and reel."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Observed the Next.js navigation loading view with persistent header/footer and a progress indicator; route checks verified completion. Reduced-motion CSS disables its animation."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Searching centres for a nonexistent venue shows an explanation and a reset action that restores all six venues."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Browser-intercepted 503 response preserves the enquiry fields and provides retry/WhatsApp recovery. Unknown centre renders the custom not-found page."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Published fees omit an invented billing period and visibly ask for confirmation. When SMTP is absent, a saved enquiry offers an explicit WhatsApp handoff instead of claiming staff notification."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "A valid synthetic browser enquiry persisted and returned a reference and prepared WhatsApp link. Unit tests verified durable SQLite writes, duplicate suppression and retention cleanup."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Client and server require contact consent; unchecked consent is rejected. A privacy notice is linked at collection. Public enquiry listing is unavailable and cross-origin writes are rejected."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "390x844",
+      "artifact": "home-390x844.png",
+      "observation": "Rendered the complete homepage and checked hierarchy, text wrapping, navigation, images, photos, filters, footer and trial calls to action."
+    },
+    {
+      "viewport": "768x1024",
+      "artifact": "home-768x1024.png",
+      "observation": "Rendered the complete homepage and checked hierarchy, text wrapping, navigation, images, photos, filters, footer and trial calls to action."
+    },
+    {
+      "viewport": "1440x900",
+      "artifact": "home-1440x900.png",
+      "observation": "Rendered the complete homepage and checked hierarchy, text wrapping, navigation, images, photos, filters, footer and trial calls to action."
+    }
+  ],
+  "validation": {
+    "unitTests": 5,
+    "browserTests": 9,
+    "publicRoutes": 18,
+    "automatedAccessibilityViolations": 0,
+    "productionBuild": "pass"
+  },
+  "limitations": [
+    "No SMTP credentials were supplied; external email delivery is untested.",
+    "Spoken reel subtitle tracks need human-reviewed transcription.",
+    "Owner should approve current fees, fee period, centre schedules and operational terms before public launch."
+  ]
+}

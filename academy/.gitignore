@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.data/
+.env
+.env.local
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Download/selection intermediates; finished media is in public/.
+docs/media-source/

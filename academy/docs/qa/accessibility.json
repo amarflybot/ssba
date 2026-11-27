@@ -1,0 +1,176 @@
+[
+  {
+    "route": "/",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/about",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/coaches",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/programmes",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/centres",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "/fees",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/gallery",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "video-caption",
+        "description": "Ensure <video> elements have captions"
+      }
+    ]
+  },
+  {
+    "route": "/trial",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "/contact",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "/careers",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "/partnership",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "/privacy",
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "route": "/centres/dhanori",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "description": "Ensure ARIA attributes are not prohibited for an element's role"
+      },
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/centres/kharadi",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "description": "Ensure ARIA attributes are not prohibited for an element's role"
+      },
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/centres/wagholi-awhalwadi",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "description": "Ensure ARIA attributes are not prohibited for an element's role"
+      },
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/centres/mundhwa",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "description": "Ensure ARIA attributes are not prohibited for an element's role"
+      },
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/centres/wagholi-ivy-estate",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "description": "Ensure ARIA attributes are not prohibited for an element's role"
+      },
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  },
+  {
+    "route": "/centres/wagholi-bakori",
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "description": "Ensure ARIA attributes are not prohibited for an element's role"
+      },
+      {
+        "id": "color-contrast",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds"
+      }
+    ]
+  }
+]

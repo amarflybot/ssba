@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/",
+    "viewport": "1440x900",
+    "artifact": "home-1440x900.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  },
+  {
+    "path": "/coaches",
+    "viewport": "1440x900",
+    "artifact": "coaches-1440x900.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  },
+  {
+    "path": "/gallery",
+    "viewport": "1440x900",
+    "artifact": "gallery-1440x900.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  },
+  {
+    "path": "/fees",
+    "viewport": "1440x900",
+    "artifact": "fees-1440x900.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  },
+  {
+    "path": "/trial",
+    "viewport": "1440x900",
+    "artifact": "trial-1440x900.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  },
+  {
+    "path": "/",
+    "viewport": "390x844",
+    "artifact": "home-390x844.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  },
+  {
+    "path": "/coaches",
+    "viewport": "390x844",
+    "artifact": "coaches-390x844.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  },
+  {
+    "path": "/gallery",
+    "viewport": "390x844",
+    "artifact": "gallery-390x844.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  },
+  {
+    "path": "/fees",
+    "viewport": "390x844",
+    "artifact": "fees-390x844.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  },
+  {
+    "path": "/trial",
+    "viewport": "390x844",
+    "artifact": "trial-390x844.png",
+    "status": 200,
+    "overflow": false,
+    "brokenImages": []
+  }
+]
