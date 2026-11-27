@@ -1,5 +1,6 @@
 import { SectionLabel } from "@/components/shared";
-import EnquiryForm from "@/components/enquiry-form";
+import { Suspense } from "react";
+import TrialForm from "@/components/trial-form";
 import Icon from "@/components/icon";
 import { academy, whatsappLink } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
@@ -8,12 +9,7 @@ export const metadata = pageMeta(
   "Take your first step onto an SSBA court. Choose a Pune centre and request a free badminton trial. Our team will confirm a suitable session.",
   "/trial",
 );
-export default async function Trial({
-  searchParams,
-}: {
-  searchParams: Promise<{ centre?: string; programme?: string }>;
-}) {
-  const query = await searchParams;
+export default function Trial() {
   return (
     <section className="container enquiry-layout">
       <div className="enquiry-intro">
@@ -73,10 +69,11 @@ export default async function Trial({
           <h2>Let’s find your starting point.</h2>
           <span>FREE TRIAL REQUEST</span>
         </div>
-        <EnquiryForm
-          initialCentre={query.centre}
-          initialProgramme={query.programme}
-        />
+        <Suspense
+          fallback={<p role="status">Getting your enquiry form ready…</p>}
+        >
+          <TrialForm />
+        </Suspense>
       </div>
     </section>
   );

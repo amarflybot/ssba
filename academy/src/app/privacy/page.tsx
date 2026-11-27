@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageIntro } from "@/components/shared";
 import { academy } from "@/lib/content";
+import { isStaticExport } from "@/lib/deployment";
 import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "Privacy & your information",
@@ -19,8 +20,10 @@ export default function Privacy() {
         <h2>What you share</h2>
         <p>
           Our forms ask for a name, phone number, preferred centre, programme
-          and time preference. Email and an additional message are optional. We
-          also record the enquiry type, submission time and a reference number.
+          and time preference. Email and an additional message are optional. We{" "}
+          {isStaticExport
+            ? "include the enquiry type in your prepared WhatsApp message."
+            : "record the enquiry type, submission time and a reference number."}
         </p>
         <h2>Why we ask</h2>
         <p>
@@ -30,12 +33,25 @@ export default function Privacy() {
         </p>
         <h2>Storage and follow-up</h2>
         <p>
-          Requests are stored privately by this website. When academy email
-          notifications are enabled, the request is also sent to the academy’s
-          enquiry address. The confirmation screen tells you whether to continue
-          on WhatsApp. Website enquiry records older than 90 days are removed
-          when new requests are processed. Messages in the academy’s email or
-          WhatsApp account are managed separately by the academy.
+          {isStaticExport ? (
+            <>
+              Your form details are used in your browser to prepare a WhatsApp
+              message. This website does not save the form or send it by email.
+              You choose whether to open WhatsApp and send the message. After
+              you send it, the academy manages the conversation in its WhatsApp
+              account.
+            </>
+          ) : (
+            <>
+              Requests are stored privately by this website. When academy email
+              notifications are enabled, the request is also sent to the
+              academy’s enquiry address. The confirmation screen tells you
+              whether to continue on WhatsApp. Website enquiry records older
+              than 90 days are removed when new requests are processed. Messages
+              in the academy’s email or WhatsApp account are managed separately
+              by the academy.
+            </>
+          )}
         </p>
         <h2>WhatsApp and Instagram</h2>
         <p>
@@ -56,7 +72,8 @@ export default function Privacy() {
         <p>
           Contact <a href={`mailto:${academy.email}`}>{academy.email}</a> or
           call <a href={academy.phoneHref}>{academy.phone}</a> about your
-          information. Include your enquiry reference if you have it.
+          information.
+          {!isStaticExport && " Include your enquiry reference if you have it."}
         </p>
         <p>
           For coaching questions,{" "}

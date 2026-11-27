@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import Image from "next/image";
+import { assetPath } from "@/lib/deployment";
 import Icon from "./icon";
 export const reels = [
   {
@@ -43,7 +44,7 @@ export function HeroMedia() {
     <>
       <div className="hero-media">
         <Image
-          src="/images/instagram/ssba-training-poster.jpg"
+          src={assetPath("/images/instagram/ssba-training-poster.jpg")}
           alt="Badminton players practising on court at SSBA"
           fill
           priority
@@ -91,8 +92,8 @@ export function HeroMedia() {
             controls
             playsInline
             preload="none"
-            poster={"/images/instagram/ssba-training-poster.jpg"}
-            src={"/videos/ssba-training.mp4"}
+            poster={assetPath("/images/instagram/ssba-training-poster.jpg")}
+            src={assetPath("/videos/ssba-training.mp4")}
             aria-label="A ten-second look at badminton training at SSBA"
           />
           <p>
@@ -123,8 +124,8 @@ export function ReelGrid() {
             controls
             playsInline
             preload="none"
-            poster={reel.poster}
-            src={reel.src}
+            poster={assetPath(reel.poster)}
+            src={assetPath(reel.src)}
             aria-label={reel.title}
           />
           <div>

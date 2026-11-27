@@ -4,6 +4,8 @@ import Link from "next/link";
 import { centres, programmes, academy, whatsappLink } from "@/lib/content";
 import { validateEnquiry } from "@/lib/validation";
 import Icon from "./icon";
+import { assetPath, isStaticExport } from "@/lib/deployment";
+import { enquiryWhatsAppLink } from "@/lib/enquiry-message";
 type Props = {
   initialCentre?: string;
   initialProgramme?: string;
@@ -17,7 +19,7 @@ export default function EnquiryForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{
-    id: string;
+    id?: string;
     notified: boolean;
     whatsappUrl: string;
   } | null>(null);
@@ -55,10 +57,18 @@ export default function EnquiryForm({
       return;
     }
     setErrors({});
+    if (isStaticExport) {
+      setResult({
+        notified: false,
+        whatsappUrl: enquiryWhatsAppLink(valid.data),
+      });
+      requestAnimationFrame(() => status.current?.focus());
+      return;
+    }
     submitting.current = true;
     setBusy(true);
     try {
-      const response = await fetch("/api/enquiries", {
+      const response = await fetch(assetPath("/api/enquiries"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -98,7 +108,9 @@ export default function EnquiryForm({
         <p>
           {result.notified
             ? "The academy has received your details. The team will get in touch to discuss a suitable batch and confirm availability."
-            : "Your details have been saved. Send your enquiry to the academy on WhatsApp to arrange the next step."}
+            : isStaticExport
+              ? "Your message is ready. Open WhatsApp and tap Send to share it with the academy. This website has not saved or sent your enquiry."
+              : "Your details have been saved. Send your enquiry to the academy on WhatsApp to arrange the next step."}
         </p>
         <a
           className="button"
@@ -116,7 +128,7 @@ export default function EnquiryForm({
         </a>
         <div className="success-note">
           A trial is confirmed only after you agree on a time with the academy.
-          <span>Reference: {result.id.slice(0, 8)}</span>
+          {result.id && <span>Reference: {result.id.slice(0, 8)}</span>}
         </div>
         <button className="text-link" onClick={() => setResult(null)}>
           Make another enquiry <Icon name="right" />
@@ -297,6 +309,7 @@ export default function EnquiryForm({
         </label>
       </div>
       {error("consent")}
+      {error("form")}
       {failure && (
         <div className="form-alert" role="alert">
           {failure}{" "}
@@ -308,15 +321,19 @@ export default function EnquiryForm({
       <button className="button form-submit" type="submit" disabled={busy}>
         {busy
           ? "Saving your request…"
-          : type === "trial"
-            ? "Request my free trial"
-            : "Send my enquiry"}
+          : isStaticExport
+            ? "Prepare WhatsApp enquiry"
+            : type === "trial"
+              ? "Request my free trial"
+              : "Send my enquiry"}
         <Icon
           name={busy ? "loading" : "arrow"}
           className={busy ? "spin" : ""}
         />
       </button>
       <p className="form-footnote">
+        {isStaticExport &&
+          "Your details are shared only when you send the message in WhatsApp. "}
         {type === "trial"
           ? "Your trial time will be confirmed by the academy. No payment is collected here."
           : "Our team will help you with the next step. No payment is collected here."}

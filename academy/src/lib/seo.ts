@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-export const siteUrl = process.env.SITE_URL || "http://localhost:3000";
+import { isStaticExport } from "./deployment";
+export const siteUrl = (
+  process.env.SITE_URL || "http://localhost:3000"
+).replace(/\/$/, "");
+export function pageUrl(path: string) {
+  return `${siteUrl}${path}${isStaticExport && !path.endsWith("/") ? "/" : ""}`;
+}
 export function pageMeta(
   title: string,
   description: string,
@@ -8,13 +14,13 @@ export function pageMeta(
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: pageUrl(path) },
     openGraph: {
       title: `${title} | SSBA`,
       description,
-      url: path,
+      url: pageUrl(path),
       type: "website",
-      images: [{ url: "/opengraph-image" }],
+      images: [{ url: `${siteUrl}/opengraph-image.png` }],
     },
   };
 }

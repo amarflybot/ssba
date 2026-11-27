@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { assetPath } from "@/lib/deployment";
 import Icon from "./icon";
 import { Brand } from "./header";
 import { academy, whatsappLink } from "@/lib/content";
@@ -143,7 +144,13 @@ export function Photo({
 }) {
   return (
     <div className={`photo ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} />
+      <Image
+        src={assetPath(src)}
+        alt={alt}
+        fill
+        sizes={sizes}
+        priority={priority}
+      />
     </div>
   );
 }

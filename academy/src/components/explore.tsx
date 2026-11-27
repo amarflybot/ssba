@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { assetPath } from "@/lib/deployment";
 import { centres, gallery, programmes } from "@/lib/content";
 import Icon from "./icon";
 export function CentreExplorer({ compact = false }: { compact?: boolean }) {
@@ -201,7 +202,7 @@ export function GalleryGrid({ limit }: { limit?: number }) {
           >
             <div className="gallery-photo">
               <Image
-                src={p.src}
+                src={assetPath(p.src)}
                 alt={p.alt}
                 fill
                 sizes={
@@ -246,7 +247,7 @@ export function GalleryGrid({ limit }: { limit?: number }) {
           </button>
           {photos[index] && (
             <>
-              <img src={photos[index].src} alt={photos[index].alt} />
+              <img src={assetPath(photos[index].src)} alt={photos[index].alt} />
               <div className="lightbox-bottom">
                 <button
                   className="icon-button"

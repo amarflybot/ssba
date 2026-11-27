@@ -18,6 +18,34 @@ npm run build
 npm start
 ```
 
+## Deploy to GitHub Pages
+
+The repository includes `.github/workflows/pages.yml`. It builds this `academy/` app with Node 24 and publishes **only `academy/out`** on pushes to `main` or a manual workflow run.
+
+1. On GitHub, open **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+2. Commit and push the changes to `main` in `amarflybot/ssba`.
+3. Watch **Actions → Deploy SSBA to GitHub Pages**. The expected URL is https://amarflybot.github.io/ssba/ . The workflow reports the actual URL after deployment.
+
+`npm run build:pages` also builds locally, defaulting to `/ssba` and `https://amarflybot.github.io/ssba`. The workflow reads GitHub's configured Pages URL and base path, including custom domains. To build manually for a different URL, set both values explicitly:
+
+```sh
+NEXT_PUBLIC_BASE_PATH=/ssba SITE_URL=https://amarflybot.github.io/ssba npm run build:pages
+# For a custom domain at its root:
+NEXT_PUBLIC_BASE_PATH='' SITE_URL=https://your-domain.example npm run build:pages
+```
+
+Pages serves static files: **all four enquiry forms prepare a WhatsApp message in the visitor's browser**. The visitor must open WhatsApp and tap Send. This build saves no enquiry database, sends no automatic emails and does not claim a request has been received. Client-side validation, selected centre/programme links and consent remain in place. The privacy notice reflects this behavior. The Node-only API (`route.node.ts`) is excluded from the export through `pageExtensions`; `npm run build` keeps the existing server API and email/storage behavior.
+
+Images, videos, bundled fonts, metadata and navigation support the Pages subpath. Old `/summer-camp/` and `/free-trial/` URLs have static equivalents. Server-configured redirects and response headers are used only by the Node build. The export includes `.nojekyll` and a `404.html` page. Never deploy the repository root, `.next`, `.env` or `.data` as the Pages artifact.
+
+To check the exported site locally under its real subpath, mount `out` at `/ssba/` on a static HTTP server, then run:
+
+```sh
+TEST_URL=http://127.0.0.1:3211 TEST_STATIC_EXPORT=true TEST_BASE_PATH=/ssba npm run test:browser
+```
+
+Browser checks cover every public page, subpath navigation, media playback, metadata, centre selection, WhatsApp preparation and responsive layouts. The three Node API-specific checks are skipped for the static build. Static test artifacts are written to ignored `test-results/pages/`.
+
 ## What is included
 
 - Responsive homepage, academy story, four programmes and interactive fee guide.
@@ -25,7 +53,7 @@ npm start
 - Real SSBA photographs, photos from the supplied Instagram accounts, and three locally hosted playable reels with original-post links.
 - Keyboard-accessible mobile navigation, FAQ disclosure, photo lightbox and video viewer.
 - Trial, general, coaching and partnership enquiries; client and server validation; private SQLite storage; optional SMTP notification.
-- Privacy notice, page metadata, generated social image, sitemap, robots, 404 and error/loading states.
+- Privacy notice, page metadata, social sharing image, sitemap, robots, 404 and error/loading states.
 
 ## Enquiries and email
 
@@ -72,4 +100,4 @@ npm run test:browser
 
 Browser checks use locally installed Google Chrome, Playwright and axe. They cover page rendering, automated accessibility, validation, saved enquiry flow, error recovery, centre filtering, fee switching, keyboard dialogs/menu, local video playback and target viewports. QA artifacts live in `docs/qa`. Test leads are synthetic and sent only to the local app, with no SMTP credentials configured.
 
-This is a working local application, not a deployment to the existing production domain.
+The repository supports Node hosting and a separate static GitHub Pages build. Adding the workflow does not itself change the existing production domain.
