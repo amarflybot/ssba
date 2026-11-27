@@ -4,7 +4,7 @@ A complete Node.js / Next.js 16 / React / TypeScript redesign for Sumit Sadamate
 
 ## Start locally
 
-Node 24 or newer is required (uses the built-in `node:sqlite` module).
+Node 24 or newer is required (uses the built-in `node:sqlite` module). Dependencies are installed from the public npm registry, `https://registry.npmjs.org/`. The project `.npmrc`, lockfile and GitHub Actions workflow all use that registry.
 
 ```sh
 npm install
@@ -45,6 +45,12 @@ TEST_URL=http://127.0.0.1:3211 TEST_STATIC_EXPORT=true TEST_BASE_PATH=/ssba npm 
 ```
 
 Browser checks cover every public page, subpath navigation, media playback, metadata, centre selection, WhatsApp preparation and responsive layouts. The three Node API-specific checks are skipped for the static build. Static test artifacts are written to ignored `test-results/pages/`.
+
+### If Configure GitHub Pages reports Not Found
+
+Open https://github.com/amarflybot/ssba/settings/pages and select **Build and deployment → Source → GitHub Actions**. This one-time repository setup must be completed before the workflow can look up the Pages URL. Then push the updated workflow and rerun it from **Actions → Deploy SSBA to GitHub Pages**. The build job requires `contents: read` and `pages: read`; the deployment job requires `pages: write` and `id-token: write`.
+
+Setting `enablement: true` alone is not sufficient with the default `GITHUB_TOKEN`: automatic initial enablement requires a separate token with the required repository permissions. Manual setup in repository settings avoids adding another secret.
 
 ## What is included
 
