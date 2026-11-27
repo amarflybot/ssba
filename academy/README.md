@@ -81,7 +81,7 @@ Protect exported personal information. Enquiries older than 90 days are purged o
 
 Edit `src/lib/content.ts` for contacts, centres, programme copy and fee amounts. The listed amounts and broad centre hours come from the existing SSBA site. Their billing period/session length was not clear, so the new site asks visitors to confirm rather than inventing monthly pricing. The owner should confirm the centre schedule, current prices, free-trial terms, contact number, coaching copy and privacy practice before publishing. Set `SITE_URL` to the real public domain **before building** so static canonical/sitemap/social URLs use it. There are no fabricated athlete results, ratings, certificates or current vacancies.
 
-The root links point to @ssbatheacademy (provided by the user), not the older account in the existing website. The user confirmed Sumit as Head Coach and Mugdha as Co-partner & Coach. Mugdha’s historical world No.59 ranking and international silvers are sourced in `docs/coach-sources.md`; no current ranking or unverified qualification is claimed.
+The root links point to @ssbatheacademy (provided by the user), not the older account in the existing website. The user confirmed Sumit as Head Coach, Mugdha as Co-partner & Coach, and Harshal Nikam (@harshalnikam6272) as Coach. Mugdha’s historical world No.59 ranking and international silvers are sourced in `docs/coach-sources.md`; no current ranking or unverified qualification is claimed.
 
 ## Media sources
 

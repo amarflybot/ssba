@@ -210,6 +210,14 @@ export default function Home() {
                   Mugdha Agrey<small>Co-partner & Coach</small>
                 </span>
               </Link>
+              <Link href="/coaches#harshal">
+                <span className="coach-avatar-initials" aria-hidden="true">
+                  HN
+                </span>
+                <span>
+                  Harshal Nikam<small>Coach</small>
+                </span>
+              </Link>
             </div>
             <div className="coach-highlight">
               <strong>59</strong>
@@ -233,7 +241,7 @@ export default function Home() {
               </span>
             </div>
             <Link href="/coaches" className="text-link">
-              Meet Sumit & Mugdha <Icon />
+              Meet our coaches <Icon />
             </Link>
           </div>
         </div>

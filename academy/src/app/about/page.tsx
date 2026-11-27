@@ -97,14 +97,13 @@ export default function About() {
               includes a career-high world ranking of No. 59 in women’s singles.
             </p>
             <p>
-              Together, they bring coaching and competitive playing experience
-              to a community built around the game. Meet the people behind your
-              practice, and ask the team about coaching at your preferred
-              centre.
+              Coach Harshal Nikam is also part of the SSBA coaching team. Meet
+              the people behind your practice, and ask the team about coaching
+              at your preferred centre.
             </p>
             <div className="detail-actions">
               <Link href="/coaches" className="text-link">
-                Meet Sumit & Mugdha <Icon />
+                Meet our coaches <Icon />
               </Link>
               <Link href="/gallery#on-court" className="text-link">
                 Watch the coaching reels <Icon />

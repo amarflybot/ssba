@@ -8,4 +8,10 @@
 No claim of a present ranking, Olympic participation, certified qualification, national team title, exact coaching-years total or invented Sumit tournament record is made. The user supplied and identified Sumit's photograph directly; its exact source is recorded in `docs/sumit-photo-source.txt`. The image shows him beside a young player and is described accordingly.
 
 ## Identity correction
+
 The user explicitly identified https://www.instagram.com/reel/DINmpKoogWq/ as Mugdha. Her profile image on the homepage, academy page and coaches page is the unmodified first frame of that exact reel, stored as `public/images/instagram/mugdha-agrey-confirmed.jpg`. The child with trophies in `post-6.jpg` is retained only as an unnamed player gallery photo; it is not identified as a coach.
+
+## Harshal Nikam
+
+- The user confirmed on 27 Nov 2026 that Instagram account https://www.instagram.com/harshalnikam6272/ belongs to another SSBA coach. The website lists Harshal Nikam as **Coach** and links directly to that supplied profile.
+- Instagram redirected to its login page during review. No public biography or photograph could be verified. The site uses a decorative initials avatar, with no inferred qualifications, achievements, coaching experience total or centre assignment.

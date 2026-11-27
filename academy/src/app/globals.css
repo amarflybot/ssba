@@ -3636,3 +3636,51 @@ section {
     font-size: 10px;
   }
 }
+
+.coach-avatar-initials,
+.coach-card-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--green);
+  color: var(--lime);
+  font-family: var(--display);
+  line-height: 1;
+  border-radius: 50%;
+}
+.coach-avatar-initials {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+.coach-card {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 40px;
+  padding: 40px;
+  border: 1px solid var(--line);
+  background: #e9ecdf;
+}
+.coach-card-avatar {
+  width: 160px;
+  height: 160px;
+  font-size: 88px;
+}
+.coach-card p:not(.eyebrow) {
+  max-width: 680px;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-top: 18px;
+}
+@media (max-width: 760px) {
+  .coach-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px;
+  }
+  .coach-card-avatar {
+    width: 96px;
+    height: 96px;
+    font-size: 56px;
+  }
+}

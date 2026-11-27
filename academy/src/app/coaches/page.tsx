@@ -3,8 +3,8 @@ import { PageIntro, Photo, SectionLabel, TrialCTA } from "@/components/shared";
 import Icon from "@/components/icon";
 import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
-  "Our coaches - Sumit Sadamate & Mugdha Agrey",
-  "Meet Head Coach Sumit Sadamate and Co-partner & Coach Mugdha Agrey, whose international playing career includes a world No. 59 high in women’s singles.",
+  "Our coaches - Sumit, Mugdha & Harshal",
+  "Meet the SSBA coaching team in Pune: Head Coach Sumit Sadamate, Co-partner & Coach Mugdha Agrey, and Coach Harshal Nikam.",
   "/coaches",
 );
 const rankingSource =
@@ -15,7 +15,7 @@ export default function Coaches() {
       <PageIntro
         eyebrow="THE PEOPLE BEHIND YOUR PROGRESS"
         title="Experience on court. People in your corner."
-        description="Head Coach Sumit Sadamate and Co-partner & Coach Mugdha Agrey lead a badminton community where every player has a starting point."
+        description="Meet Head Coach Sumit Sadamate, Co-partner & Coach Mugdha Agrey, and Coach Harshal Nikam. A coaching team for your next step on court."
       />
       <section className="container coach-profile sumit-profile" id="sumit">
         <div className="sumit-profile-photo">
@@ -160,6 +160,39 @@ export default function Coaches() {
                 className="text-link"
               >
                 @mugdha_agrey <Icon name="instagram" size={18} />
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section className="container section" aria-labelledby="harshal-name">
+        <article className="coach-card" id="harshal">
+          <span className="coach-card-avatar" aria-hidden="true">
+            HN
+          </span>
+          <div>
+            <SectionLabel>COACH</SectionLabel>
+            <h2 id="harshal-name">Harshal Nikam</h2>
+            <p>
+              Harshal Nikam is part of the coaching team at Sumit Sadamate
+              Badminton Academy, working alongside Head Coach Sumit Sadamate and
+              Co-partner & Coach Mugdha Agrey.
+            </p>
+            <p>
+              Ask the academy about coaching with Harshal at your preferred
+              centre and find a batch that suits your goals and schedule.
+            </p>
+            <div className="detail-actions">
+              <Link href="/trial" className="text-link">
+                Ask about coaching <Icon />
+              </Link>
+              <a
+                href="https://www.instagram.com/harshalnikam6272/"
+                target="_blank"
+                rel="noreferrer"
+                className="text-link"
+              >
+                @harshalnikam6272 <Icon name="instagram" size={18} />
               </a>
             </div>
           </div>
